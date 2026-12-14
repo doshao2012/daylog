@@ -756,6 +756,13 @@ button, input {
     padding: 18px 16px;
   }
 
+  /* Prevent iOS Safari auto-zoom when focusing inputs (< 16px triggers zoom) */
+  .add-form input,
+  .auth-form input,
+  .todo-edit-input {
+    font-size: 16px;
+  }
+
   .panel-today,
   .panel-calendar {
     display: none;
