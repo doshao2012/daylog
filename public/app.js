@@ -47,18 +47,6 @@
     return { year: d.getFullYear(), month: d.getMonth() + 1 };
   }
 
-  // Detect widget mode (/widget or ?mode=widget)
-  const isWidgetMode =
-    window.location.pathname === '/widget' ||
-    new URLSearchParams(window.location.search).get('mode') === 'widget';
-
-  if (isWidgetMode) {
-    document.documentElement.setAttribute('data-mode', 'widget');
-    document.title = 'Daylog 便签';
-    const inputEl = document.getElementById('todo-input');
-    if (inputEl) inputEl.placeholder = '添加待办...';
-  }
-
   // State
   const initialToday = getLocalToday();
   const [initY, initM] = initialToday.split('-').map(Number);
@@ -87,8 +75,6 @@
   const authError = $('auth-error');
   const loginBtn = $('login-btn');
   const logoutBtn = $('logout-btn');
-  const widgetOpenBtn = $('widget-open-btn');
-  const fullOpenBtn = $('full-open-btn');
   const syncStatus = $('sync-status');
   const themeToggle = $('theme-toggle');
   const iconMoon = $('icon-moon');
@@ -181,9 +167,7 @@
     authView.classList.add('hidden');
     appView.classList.remove('hidden');
     appView.setAttribute('data-mobile-tab', state.mobileTab);
-    logoutBtn.classList.toggle('hidden', !state.authEnabled || isWidgetMode);
-    if (widgetOpenBtn) widgetOpenBtn.classList.toggle('hidden', isWidgetMode);
-    if (fullOpenBtn) fullOpenBtn.classList.toggle('hidden', !isWidgetMode);
+    logoutBtn.classList.toggle('hidden', !state.authEnabled);
   }
 
   // Data loading
@@ -212,11 +196,7 @@
   async function loadAll() {
     setSyncLabel('同步中...');
     try {
-      if (isWidgetMode) {
-        await loadTodos();
-      } else {
-        await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
-      }
+      await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
       setSyncLabel('已同步');
     } catch (err) {
       if (err.message !== 'Unauthorized') {
@@ -453,11 +433,7 @@
         method: 'PATCH',
         body: JSON.stringify({ completed, today: state.today }),
       });
-      if (isWidgetMode) {
-        await loadTodos();
-      } else {
-        await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
-      }
+      await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
       setSyncLabel('已同步');
     } catch (err) {
       setSyncLabel('同步失败');
@@ -472,11 +448,7 @@
         method: 'PATCH',
         body: JSON.stringify({ text }),
       });
-      if (isWidgetMode) {
-        await loadTodos();
-      } else {
-        await Promise.all([loadTodos(), loadSelectedDay()]);
-      }
+      await Promise.all([loadTodos(), loadSelectedDay()]);
       setSyncLabel('已同步');
     } catch (err) {
       setSyncLabel('同步失败');
@@ -488,11 +460,7 @@
     setSyncLabel('删除中...');
     try {
       await api(`/api/todos/${id}`, { method: 'DELETE' });
-      if (isWidgetMode) {
-        await loadTodos();
-      } else {
-        await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
-      }
+      await Promise.all([loadTodos(), loadMonth(), loadSelectedDay()]);
       setSyncLabel('已同步');
     } catch (err) {
       setSyncLabel('同步失败');
@@ -532,46 +500,6 @@
     const current = document.documentElement.getAttribute('data-theme');
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
-
-  if (widgetOpenBtn) {
-    widgetOpenBtn.addEventListener('click', async () => {
-      const w = 220;
-      const h = 220;
-      // Prefer Document Picture-in-Picture (always-on-top) when available (HTTPS / localhost)
-      if ('documentPictureInPicture' in window) {
-        try {
-          const pipWin = await window.documentPictureInPicture.requestWindow({
-            width: w,
-            height: h,
-          });
-          pipWin.document.body.style.margin = '0';
-          pipWin.document.body.style.overflow = 'hidden';
-          const iframe = pipWin.document.createElement('iframe');
-          iframe.src = '/widget';
-          iframe.style.width = '100vw';
-          iframe.style.height = '100vh';
-          iframe.style.border = 'none';
-          pipWin.document.body.appendChild(iframe);
-          return;
-        } catch {
-          // Fall back to standard popup window
-        }
-      }
-      const left = Math.max(0, (window.screen.availWidth || 1280) - w - 16);
-      const top = 20;
-      window.open(
-        '/widget',
-        'daylog_widget',
-        `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
-      );
-    });
-  }
-
-  if (fullOpenBtn) {
-    fullOpenBtn.addEventListener('click', () => {
-      window.open('/', '_blank');
-    });
-  }
 
   todoInput.addEventListener('input', () => {
     addSubmitBtn.classList.toggle('hidden', !todoInput.value.trim());
@@ -632,32 +560,20 @@
     }
   });
 
-  // Detect day rollover & refresh when returning to tab/widget
-  function handleRefreshOnFocus() {
-    if (appView.classList.contains('hidden')) return;
-    const nowToday = getLocalToday();
-    if (nowToday !== state.today) {
-      state.today = nowToday;
-      const [y, m] = nowToday.split('-').map(Number);
-      state.viewYear = y;
-      state.viewMonth = m;
-      state.selectedDate = nowToday;
-    }
-    loadAll();
-  }
-
+  // Detect day rollover when user returns to tab
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') handleRefreshOnFocus();
-  });
-
-  if (isWidgetMode) {
-    window.addEventListener('focus', handleRefreshOnFocus);
-    setInterval(() => {
-      if (document.visibilityState === 'visible' && !appView.classList.contains('hidden')) {
-        loadTodos().catch(() => {});
+    if (document.visibilityState === 'visible' && !appView.classList.contains('hidden')) {
+      const nowToday = getLocalToday();
+      if (nowToday !== state.today) {
+        state.today = nowToday;
+        const [y, m] = nowToday.split('-').map(Number);
+        state.viewYear = y;
+        state.viewMonth = m;
+        state.selectedDate = nowToday;
       }
-    }, 30000);
-  }
+      loadAll();
+    }
+  });
 
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
