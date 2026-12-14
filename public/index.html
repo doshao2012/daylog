@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F7FA" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daylog" />
+  <title>Daylog — 极简待办</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth View -->
+  <div id="auth-view" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand-row auth-brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Daylog</span>
+      </div>
+      <p class="auth-subtitle">输入访问密码以同步你的待办记录</p>
+      <form id="login-form" class="auth-form">
+        <input
+          id="password-input"
+          type="password"
+          placeholder="请输入密码"
+          autocomplete="current-password"
+          required
+        />
+        <div id="auth-error" class="auth-error hidden"></div>
+        <button type="submit" id="login-btn" class="btn-primary">进入</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Daylog</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="sync-status" class="sync-pill">已同步</span>
+          <button id="theme-toggle" class="icon-btn" title="切换深浅模式" aria-label="切换深浅模式">
+            <svg id="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button id="logout-btn" class="text-btn hidden">退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Panel: Today's Todos -->
+      <section id="panel-today" class="card panel-today">
+        <div class="panel-header">
+          <div>
+            <div id="today-date-label" class="date-label"></div>
+            <h1 class="panel-title">今日待办</h1>
+          </div>
+          <div id="today-progress" class="progress-pill">0/0</div>
+        </div>
+
+        <form id="add-todo-form" class="add-form">
+          <span class="add-plus" aria-hidden="true">+</span>
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="300"
+            placeholder="写下一件要做的事，按回车添加..."
+            autocomplete="off"
+          />
+          <button type="submit" id="add-submit-btn" class="add-submit hidden">添加</button>
+        </form>
+
+        <div id="active-list" class="todo-list"></div>
+
+        <div id="empty-active" class="empty-state hidden">
+          <div class="empty-title">今天很清爽</div>
+          <div class="empty-desc">暂时没有未完成的待办，随时可以记录新想法</div>
+        </div>
+
+        <div id="completed-today-section" class="completed-section hidden">
+          <div class="section-divider">
+            <span id="completed-today-label">今日已完成</span>
+          </div>
+          <div id="completed-today-list" class="todo-list"></div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Calendar & History -->
+      <section id="panel-calendar" class="card panel-calendar">
+        <div class="calendar-header">
+          <div class="calendar-nav-group">
+            <h2 id="calendar-month-label" class="calendar-month-title"></h2>
+            <div class="calendar-nav-btns">
+              <button id="prev-month-btn" class="icon-btn-sm" aria-label="上个月" title="上个月">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button id="goto-today-btn" class="today-chip">今天</button>
+              <button id="next-month-btn" class="icon-btn-sm" aria-label="下个月" title="下个月">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <div id="month-stats" class="month-stats"></div>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <div class="day-detail">
+          <div class="day-detail-header">
+            <span id="selected-day-label" class="day-detail-title"></span>
+            <span id="selected-day-count" class="day-detail-count"></span>
+          </div>
+          <div id="day-completed-list" class="day-completed-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="主导航">
+      <button id="tab-today" class="mobile-tab active" data-tab="today">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>今日待办</span>
+      </button>
+      <button id="tab-calendar" class="mobile-tab" data-tab="calendar">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>日历复盘</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

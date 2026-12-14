@@ -1,0 +1,19 @@
+{
+  "name": "daylog",
+  "version": "1.0.0",
+  "description": "Minimalist web Todo & Calendar app with auto-rollover and PWA support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}

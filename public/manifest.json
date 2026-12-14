@@ -1,0 +1,17 @@
+{
+  "name": "Daylog 待办",
+  "short_name": "Daylog",
+  "description": "极简待办与日历复盘",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F5F7FA",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Daylog Minimalist Todo Web App
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/daylog
+ExecStart=/usr/bin/node /opt/daylog/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
