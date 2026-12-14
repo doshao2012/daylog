@@ -821,3 +821,96 @@ button, input {
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* Sticky-Note Widget Mode (/widget) */
+html[data-mode="widget"] body {
+  background: var(--surface);
+}
+
+html[data-mode="widget"] .topbar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+html[data-mode="widget"] .topbar-inner {
+  max-width: none;
+  padding: 10px 14px;
+}
+
+html[data-mode="widget"] .brand-name {
+  font-size: 14px;
+}
+
+html[data-mode="widget"] .sync-pill,
+html[data-mode="widget"] #logout-btn {
+  display: none !important;
+}
+
+html[data-mode="widget"] .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+html[data-mode="widget"] .main-grid {
+  display: block;
+  max-width: none;
+  padding: 12px 14px 18px;
+}
+
+html[data-mode="widget"] .panel-today {
+  display: block !important;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-mode="widget"] .panel-calendar,
+html[data-mode="widget"] .mobile-nav {
+  display: none !important;
+}
+
+html[data-mode="widget"] .panel-header {
+  margin-bottom: 12px;
+}
+
+html[data-mode="widget"] .panel-title {
+  font-size: 16px;
+}
+
+html[data-mode="widget"] .add-form {
+  padding: 8px 11px;
+  margin-bottom: 12px;
+}
+
+html[data-mode="widget"] .add-form input {
+  font-size: 13px;
+}
+
+html[data-mode="widget"] .todo-item {
+  padding: 8px 10px;
+  gap: 9px;
+}
+
+html[data-mode="widget"] .todo-text {
+  font-size: 13px;
+}
+
+html[data-mode="widget"] .check-btn {
+  width: 18px;
+  height: 18px;
+}
+
+html[data-mode="widget"] .completed-section {
+  margin-top: 14px;
+}
+
+html[data-mode="widget"] .empty-state {
+  padding: 24px 8px;
+}
+
+html[data-mode="widget"] .toast {
+  bottom: 16px;
+}
+
