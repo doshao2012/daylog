@@ -1,0 +1,18 @@
+services:
+  daylog:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3100:3100"
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - PORT=3100
+      - DB_PATH=/app/data/daylog.sqlite
+    volumes:
+      - daylog-data:/app/data
+
+volumes:
+  daylog-data:
