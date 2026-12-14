@@ -533,8 +533,8 @@
 
   if (widgetOpenBtn) {
     widgetOpenBtn.addEventListener('click', async () => {
-      const w = 340;
-      const h = 460;
+      const w = 260;
+      const h = 340;
       // Prefer Document Picture-in-Picture (always-on-top) when available (HTTPS / localhost)
       if ('documentPictureInPicture' in window) {
         try {
@@ -555,8 +555,8 @@
           // Fall back to standard popup window
         }
       }
-      const left = Math.max(0, (window.screen.availWidth || 1280) - w - 24);
-      const top = 28;
+      const left = Math.max(0, (window.screen.availWidth || 1280) - w - 16);
+      const top = 20;
       window.open(
         '/widget',
         'daylog_widget',

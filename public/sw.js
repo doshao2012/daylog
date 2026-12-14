@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daylog-shell-v3';
+const CACHE_NAME = 'daylog-shell-v4';
 const SHELL_ASSETS = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
