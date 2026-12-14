@@ -822,55 +822,24 @@ button, input {
   }
 }
 
-/* Sticky-Note Widget Mode (/widget) */
+/* Sticky-Note Widget Mode (/widget) — ultra-minimal like Windows Sticky Notes */
 html[data-mode="widget"] body {
   background: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
 }
 
-html[data-mode="widget"] .topbar {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-html[data-mode="widget"] .topbar-inner {
-  max-width: none;
-  padding: 6px 10px;
-}
-
-html[data-mode="widget"] .brand-dot {
-  width: 7px;
-  height: 7px;
-}
-
-html[data-mode="widget"] .brand-name {
-  font-size: 12px;
-}
-
-html[data-mode="widget"] .sync-pill,
-html[data-mode="widget"] #logout-btn {
+html[data-mode="widget"] .topbar,
+html[data-mode="widget"] .panel-header,
+html[data-mode="widget"] .panel-calendar,
+html[data-mode="widget"] .mobile-nav,
+html[data-mode="widget"] .carryover-badge {
   display: none !important;
-}
-
-html[data-mode="widget"] .topbar-actions {
-  gap: 5px;
-}
-
-html[data-mode="widget"] .icon-btn {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-}
-
-html[data-mode="widget"] .icon-btn svg {
-  width: 13px;
-  height: 13px;
 }
 
 html[data-mode="widget"] .main-grid {
   display: block;
   max-width: none;
-  padding: 8px 10px 12px;
+  padding: 6px 10px 10px;
 }
 
 html[data-mode="widget"] .panel-today {
@@ -882,34 +851,21 @@ html[data-mode="widget"] .panel-today {
   background: transparent;
 }
 
-html[data-mode="widget"] .panel-calendar,
-html[data-mode="widget"] .mobile-nav {
-  display: none !important;
-}
-
-html[data-mode="widget"] .panel-header {
-  margin-bottom: 8px;
-}
-
-html[data-mode="widget"] .date-label {
-  font-size: 11px;
-}
-
-html[data-mode="widget"] .panel-title {
-  font-size: 14px;
-  margin-top: 1px;
-}
-
-html[data-mode="widget"] .progress-pill {
-  font-size: 11px;
-  padding: 2px 7px;
-}
-
 html[data-mode="widget"] .add-form {
-  padding: 6px 8px;
+  padding: 4px 2px 6px;
   gap: 6px;
-  margin-bottom: 8px;
-  border-radius: 8px;
+  margin-bottom: 4px;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-mode="widget"] .add-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: none;
+  background: transparent;
 }
 
 html[data-mode="widget"] .add-plus {
@@ -917,74 +873,79 @@ html[data-mode="widget"] .add-plus {
 }
 
 html[data-mode="widget"] .add-form input {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 html[data-mode="widget"] .add-submit {
   font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
 }
 
 html[data-mode="widget"] .todo-list {
-  gap: 4px;
+  gap: 1px;
 }
 
 html[data-mode="widget"] .todo-item {
-  padding: 6px 8px;
+  padding: 4px 2px;
   gap: 7px;
-  border-radius: 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+}
+
+html[data-mode="widget"] .todo-item:hover {
+  background: var(--surface-subtle);
 }
 
 html[data-mode="widget"] .todo-item.is-done {
-  padding: 4px 8px;
+  padding: 3px 2px;
 }
 
 html[data-mode="widget"] .todo-text {
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 html[data-mode="widget"] .check-btn {
-  width: 15px;
-  height: 15px;
-  margin-top: 1px;
-}
-
-html[data-mode="widget"] .carryover-badge {
-  font-size: 10px;
-  padding: 2px 5px;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-width: 1.5px;
 }
 
 html[data-mode="widget"] .delete-btn {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 html[data-mode="widget"] .completed-section {
-  margin-top: 10px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
 }
 
 html[data-mode="widget"] .section-divider {
-  font-size: 11px;
-  margin-bottom: 5px;
+  display: none;
 }
 
 html[data-mode="widget"] .empty-state {
-  padding: 18px 6px;
+  padding: 20px 4px;
 }
 
 html[data-mode="widget"] .empty-title {
   font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 html[data-mode="widget"] .empty-desc {
-  font-size: 11px;
+  display: none;
 }
 
 html[data-mode="widget"] .toast {
-  bottom: 12px;
+  bottom: 8px;
   font-size: 11px;
-  padding: 6px 12px;
+  padding: 5px 10px;
 }
 

@@ -55,6 +55,8 @@
   if (isWidgetMode) {
     document.documentElement.setAttribute('data-mode', 'widget');
     document.title = 'Daylog 便签';
+    const inputEl = document.getElementById('todo-input');
+    if (inputEl) inputEl.placeholder = '添加待办...';
   }
 
   // State
@@ -533,8 +535,8 @@
 
   if (widgetOpenBtn) {
     widgetOpenBtn.addEventListener('click', async () => {
-      const w = 260;
-      const h = 340;
+      const w = 220;
+      const h = 220;
       // Prefer Document Picture-in-Picture (always-on-top) when available (HTTPS / localhost)
       if ('documentPictureInPicture' in window) {
         try {
